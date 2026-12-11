@@ -107,6 +107,48 @@ O modo torneio reúne quatro jogadores em uma sequência de seis rodadas, defini
 
 ---
 
+## ⚙️ Arquitetura e Funcionamento
+
+A aplicação foi desenvolvida como uma **Single Page Application (SPA)**, executada inteiramente no navegador, sem necessidade de backend ou banco de dados externo.
+
+### Arquitetura da Aplicação
+
+O projeto utiliza uma arquitetura componentizada, com separação entre interface, regras de negócio e modelos de dados.
+
+- **Components:** componentes independentes e reutilizáveis, responsáveis pela interface, cartas, jogadores, modais e telas da aplicação.
+- **Services:** centralização das regras de negócio e do gerenciamento das partidas.
+- **Models:** definição das estruturas de dados utilizando interfaces e tipagem do TypeScript.
+- **Angular Router:** gerenciamento da navegação entre as telas.
+
+### Motor de Jogo
+
+A lógica das partidas é distribuída entre serviços com responsabilidades específicas:
+
+| Serviço | Responsabilidade |
+|---|---|
+| `GameService` | Gerenciamento dos turnos, validação das jogadas, efeitos das cartas e comportamento dos bots. |
+| `DeckService` | Geração, embaralhamento e distribuição das cartas, utilizando o algoritmo Fisher-Yates para embaralhamento. |
+| `TournamentService` | Gerenciamento das rodadas, eliminações, classificações e histórico dos torneios. |
+| `RankingService` | Registro de partidas, vitórias e persistência das estatísticas. |
+
+### Gerenciamento de Estado
+
+O estado das partidas e dos torneios é gerenciado de forma reativa utilizando **RxJS**, por meio de `BehaviorSubject`, `Subject` e `Observable`.
+
+Essa abordagem permite que os componentes recebam atualizações conforme as jogadas acontecem, mantendo a interface sincronizada com o estado do jogo.
+
+### Inteligência Artificial dos Adversários
+
+Os bots utilizam uma lógica de decisão baseada em regras e estratégias programadas, analisando as cartas disponíveis, as possibilidades de jogada e o contexto da partida.
+
+O comportamento dos adversários é processado localmente, sem dependência de APIs externas ou modelos de inteligência artificial generativa.
+
+### Persistência de Dados
+
+Os rankings, as estatísticas e o histórico dos torneios são armazenados no **LocalStorage**, em formato JSON, permitindo que os resultados permaneçam disponíveis mesmo após o fechamento ou recarregamento da página.
+
+---
+
 ## 🛠️ Tecnologias Utilizadas
 
 <div style="display: flex; gap: 10px; flex-wrap: wrap;">

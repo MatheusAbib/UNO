@@ -1,3 +1,4 @@
+﻿import { CrtTransitionService } from '../../services/crt-transition.service';
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
@@ -30,7 +31,8 @@ export class TournamentComponent implements OnInit, OnDestroy {
     private rankingService: RankingService,
     private router: Router,
     private route: ActivatedRoute,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private crtTransition: CrtTransitionService
   ) {}
 
   ngOnInit(): void {
@@ -128,7 +130,7 @@ export class TournamentComponent implements OnInit, OnDestroy {
 
     console.log('🔴 startNextMatch com:', players);
     this.gameService.initializeGame(players, true);
-    this.router.navigate(['/game']);
+    this.crtTransition.navigate('/game');
   }
 
   startTournament(): void {
@@ -141,7 +143,7 @@ export class TournamentComponent implements OnInit, OnDestroy {
       const nextPlayers = this.tournamentService.getNextMatchPlayers();
       console.log('🔴 Iniciando torneio com:', nextPlayers);
       this.gameService.initializeGame(nextPlayers, true);
-      this.router.navigate(['/game']);
+      this.crtTransition.navigate('/game');
     }
     this.isStarting = false;
   }
@@ -176,7 +178,7 @@ startNextTournamentMatch(): void {
 
     if (activePlayers.length >= 2) {
       this.gameService.initializeGame(activePlayers, true);
-      this.router.navigate(['/game']);
+      this.crtTransition.navigate('/game');
     } else {
       const champion = tournamentState.players.find(p => p.name === activePlayers[0]);
       if (champion) {
@@ -229,7 +231,7 @@ startNextTournamentMatch(): void {
 
   if (activePlayers.length > 1) {
     this.gameService.initializeGame(activePlayers, true);
-    this.router.navigate(['/game']);
+    this.crtTransition.navigate('/game');
   } else {
     this.router.navigate(['/']);
   }
@@ -321,3 +323,4 @@ getTournamentStatusLabel(player: any): string {
     this.showClearHistoryModal = false;
   }
 }
+

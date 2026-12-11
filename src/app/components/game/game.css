@@ -1,5 +1,4 @@
-
-:host {
+﻿:host {
   display: block;
   width: 100%;
   height: 100dvh;
@@ -53,6 +52,7 @@
   position: absolute;
   left: 15px;
   right: 15px;
+  top: 15px;
   z-index: 20;
   display: flex;
   align-items: flex-start;
@@ -235,7 +235,7 @@
   flex: 0 1 var(--game-bottom-height);
   padding: 0 0 10px;
   margin: 0;
-  transform: translateY(-40px);
+  transform: none;
 }
 
 .player-bottom > app-player-hand {
@@ -258,7 +258,7 @@
   min-width: 0;
   min-height: 0;
   flex: 1 1 0;
-  transform: translateY(-50px);
+  transform: none;
 }
 
 .player-left,
@@ -1759,8 +1759,14 @@ app-player-hand.swap-shaking {
   }
 }
 
+@media (max-width: 1250px) {
 
-@media (max-width: 800px) {
+  .chat-container {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
   :host {
     display: block;
     width: 100%;
@@ -1823,10 +1829,6 @@ app-player-hand.swap-shaking {
     width: auto;
     min-width: 0;
     max-width: 60%;
-  }
-
-  .chat-container {
-    display: none !important;
   }
 
   .btn-home-header,
@@ -2658,5 +2660,531 @@ app-player-hand.swap-shaking {
   .tournament-modal-content,
   .round-result-content {
     animation: none;
+  }
+}
+
+.power-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--rpg-border);
+  background: var(--rpg-panel-light);
+  color: var(--rpg-white);
+  cursor: pointer;
+}
+
+.power-modal-close:hover,
+.power-modal-close:focus-visible {
+  color: var(--rpg-red);
+  border-color: var(--rpg-red);
+}
+
+.swap-choose-content .rpg-modal__eyebrow,
+.peek-choose-content .rpg-modal__eyebrow {
+  padding-inline: 32px;
+}
+
+.rules-body,
+.rules-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rpg-border) var(--rpg-inset);
+}
+
+.rules-body::-webkit-scrollbar,
+.rules-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.rules-body::-webkit-scrollbar-track,
+.rules-content::-webkit-scrollbar-track {
+  background: var(--rpg-inset);
+}
+
+.rules-body::-webkit-scrollbar-thumb,
+.rules-content::-webkit-scrollbar-thumb {
+  background: var(--rpg-border);
+  border-radius: 0;
+}
+
+.rules-body::-webkit-scrollbar-thumb:hover,
+.rules-content::-webkit-scrollbar-thumb:hover {
+  background: var(--rpg-gold);
+}
+
+.rules-content .rules-close {
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+}
+
+.rules-content::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--rpg-border-dark);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) top left,
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) top right,
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) bottom left,
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) bottom right;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.rules-content::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 4px;
+  background: var(--rpg-gold);
+  pointer-events: none;
+}
+
+.rules-content .rpg-modal__eyebrow {
+  padding-inline: 32px;
+}
+
+.rules-body {
+  padding-right: 8px;
+}
+
+.rules-content .rules-close:focus-visible {
+  border-color: var(--rpg-red);
+  color: var(--rpg-red);
+}
+
+@media (max-width: 480px) {
+  .rules-content .rules-close {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .rules-content::before {
+    inset: 5px;
+    background-size: 4px 4px;
+  }
+
+  .rules-content::after {
+    height: 3px;
+  }
+
+  .rules-body {
+    padding-right: 5px;
+  }
+}
+
+@media (min-width: 901px) {
+  :host {
+    --game-top-height: clamp(135px, 24dvh, 250px);
+    --game-bottom-height: clamp(180px, 29dvh, 290px);
+    --game-card-width: clamp(36px, 6.5dvh, 72px);
+    --game-card-height: calc(var(--game-card-width) * 1.5);
+    --human-card-width: clamp(55px, 9dvh, 105px);
+    --human-card-height: calc(var(--human-card-width) * 1.5);
+    --bot-card-width: clamp(38px, 6dvh, 68px);
+    --bot-card-height: calc(var(--bot-card-width) * 1.5);
+  }
+
+  .game-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      var(--game-top-height)
+      minmax(0, 1fr)
+      var(--game-bottom-height);
+    align-items: stretch;
+    gap: clamp(12px, 2dvh, 22px);
+    padding: clamp(12px, 2dvh, 22px);
+  }
+
+  .player-top,
+  .player-bottom,
+  .game-middle {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    transform: none;
+  }
+
+  .player-top > app-player-hand,
+  .player-bottom > app-player-hand {
+    height: 100%;
+  }
+
+  .player-left,
+  .player-right {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .player-left > app-player-hand,
+  .player-right > app-player-hand {
+    height: min(100%, var(--game-top-height));
+  }
+
+  .table-center {
+    margin: auto;
+    max-height: 100%;
+  }
+
+  .table-center__field {
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(20px, 2.5vw, 32px);
+    padding: 8px 12px;
+  }
+
+  .pile-container {
+    align-self: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .draw-pile-wrapper,
+  .discard-pile-wrapper {
+    width: calc(var(--game-card-width) + 14px);
+    height: calc(var(--game-card-height) + 14px);
+  }
+
+  .rpg-pile-heading {
+    min-height: 12px;
+    line-height: 12px;
+  }
+
+  .pile-jogue {
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .table-center__heading,
+  .table-center__status {
+    padding: 4px 8px;
+  }
+
+  .table-center__field {
+    padding: 6px 10px;
+  }
+
+  .btn-draw {
+    min-height: 26px;
+    padding: 5px 8px;
+  }
+
+  .pile-container {
+    gap: 5px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 620px) {
+  :host {
+    height: auto;
+    min-height: 620px;
+    overflow: visible;
+  }
+
+  .game-container {
+    height: 620px;
+    overflow: visible;
+  }
+}
+
+.tournament-modal-content {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 32px);
+  padding: 28px 24px 24px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rpg-border) var(--rpg-inset);
+  font-family: var(--rpg-font);
+}
+
+.tournament-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  z-index: 5;
+}
+
+.tournament-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 8px 24px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--rpg-border);
+  background: transparent;
+  box-shadow: none;
+}
+
+.tournament-modal-title {
+  font-size: 20px;
+  color: var(--rpg-gold);
+}
+
+.tournament-modal-round {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rpg-white);
+  font-size: 8px;
+  box-shadow: none;
+}
+
+.tournament-modal-players {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tournament-modal-player {
+  display: grid;
+  grid-template-columns: 24px 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 10px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--rpg-border-dark);
+  background: transparent;
+  box-shadow: none;
+}
+
+.tournament-modal-player.score-champion {
+  background: rgba(255, 224, 138, .07);
+  border-bottom-color: var(--rpg-gold);
+}
+
+.score-avatar {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border: 2px solid var(--rpg-border);
+}
+
+.score-champion .score-avatar {
+  border-color: var(--rpg-gold);
+}
+
+.tournament-modal-player .player-name {
+  font-family: var(--rpg-font);
+  font-size: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tournament-modal-player .player-status-icon {
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  text-align: center;
+}
+
+.tournament-modal-player .player-status-label {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 7px;
+  line-height: 1.8;
+  text-align: right;
+}
+
+.score-history {
+  margin-top: 18px;
+  border: 1px solid var(--rpg-border);
+  background: var(--rpg-inset);
+}
+
+.score-history summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  color: var(--rpg-white);
+  font-size: 8px;
+  line-height: 1.8;
+  list-style: none;
+  cursor: pointer;
+}
+
+.score-history summary::-webkit-details-marker {
+  display: none;
+}
+
+.score-history summary:hover {
+  color: var(--rpg-gold);
+}
+
+.score-chevron {
+  margin-left: auto;
+  transition: transform .2s;
+}
+
+.score-history[open] .score-chevron {
+  transform: rotate(180deg);
+}
+
+.score-history-list {
+  padding: 0 12px;
+}
+
+.score-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rpg-border-dark);
+  font-size: 7px;
+  line-height: 1.8;
+  color: var(--rpg-white);
+}
+
+.score-history-item strong {
+  color: var(--rpg-gold);
+}
+
+@media (max-width: 480px) {
+  .tournament-modal-content {
+    padding: 24px 16px 18px;
+  }
+
+  .tournament-modal-title {
+    font-size: 16px;
+  }
+
+  .tournament-modal-player {
+    grid-template-columns: 18px 32px minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 54px;
+  }
+
+  .score-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tournament-modal-player .player-name {
+    font-size: 8px;
+  }
+
+  .tournament-modal-player .player-status-label {
+    font-size: 6px;
+  }
+
+  .score-history summary {
+    font-size: 7px;
+  }
+}
+
+.tournament-modal-content::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--rpg-border-dark);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) top left,
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) top right,
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) bottom left,
+    linear-gradient(var(--rpg-edge), var(--rpg-edge)) bottom right;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.tournament-modal-content::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 4px;
+  background: var(--rpg-gold);
+  pointer-events: none;
+}
+
+.tournament-modal-header .rpg-modal__eyebrow {
+  margin: 0;
+  padding-inline: 24px;
+  font-size: 8px;
+  line-height: 1.8;
+}
+
+.tournament-modal-header {
+  gap: 10px;
+}
+
+.tournament-modal-title {
+  margin: 0;
+}
+
+.tournament-modal-close:focus-visible {
+  color: var(--rpg-red);
+  border-color: var(--rpg-red);
+}
+
+.tournament-modal-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tournament-modal-content::-webkit-scrollbar-track {
+  background: var(--rpg-inset);
+}
+
+.tournament-modal-content::-webkit-scrollbar-thumb {
+  background: var(--rpg-border);
+  border-radius: 0;
+}
+
+.tournament-modal-content::-webkit-scrollbar-thumb:hover {
+  background: var(--rpg-gold);
+}
+
+@media (max-width: 480px) {
+  .tournament-modal-content::before {
+    inset: 5px;
+    background-size: 4px 4px;
+  }
+
+  .tournament-modal-content::after {
+    height: 3px;
+  }
+
+  .tournament-modal-close {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .tournament-modal-header .rpg-modal__eyebrow {
+    font-size: 7px;
   }
 }

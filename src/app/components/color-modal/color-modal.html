@@ -1,13 +1,13 @@
-
-<div class="modal-overlay">
-  <div class="modal-content">
+﻿<div class="modal-overlay" (click)="close.emit()">
+  <div class="modal-content" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="color-modal-title">
+    <button type="button" class="modal-close uno-modal-close" (click)="close.emit()" aria-label="Cancelar escolha de cor"><span aria-hidden="true">&#215;</span></button>
     <div class="modal-header">
       <div class="modal-badge">
         <i class="bi bi-palette-fill"></i>
         <span>CARTA ESPECIAL</span>
       </div>
 
-      <h2 class="modal-title">ESCOLHA UMA COR</h2>
+      <h2 class="modal-title" id="color-modal-title">ESCOLHA UMA COR</h2>
 
       <p class="modal-description">
         Qual cor vai dominar a próxima rodada?
@@ -86,3 +86,4 @@
     </div>
   </div>
 </div>
+

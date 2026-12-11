@@ -1,17 +1,14 @@
-
-<div class="game-container" *ngIf="gameState">
+﻿<div class="game-container" *ngIf="gameState">
   <app-color-modal
     *ngIf="showColorModal"
     (colorSelected)="onColorSelected($event)"
     (close)="onModalClose()"
   ></app-color-modal>
 
-  <div class="rules-modal" *ngIf="showRulesModal">
-    <div class="rules-content">
+  <div class="rules-modal" (click)="closeRulesModal()" *ngIf="showRulesModal">
+    <div class="rules-content" (click)="$event.stopPropagation()">
       <div class="rpg-modal__eyebrow"><span>◆</span> MANUAL DO JOGADOR <span>◆</span></div>
-      <button class="rules-close" (click)="closeRulesModal()">
-        <i class="pi pi-times"></i>
-      </button>
+      <button class="rules-close uno-modal-close" (click)="closeRulesModal()" aria-label="Fechar modal"><span aria-hidden="true">&#215;</span></button>
 
       <h2 class="rules-title">REGRAS DO UNO</h2>
 
@@ -94,8 +91,8 @@
     </div>
   </div>
 
-  <div class="swap-modal" *ngIf="showSwapModal">
-    <div class="swap-content">
+  <div class="swap-modal" (click)="onSwapConfirm()" *ngIf="showSwapModal">
+    <div class="swap-content" (click)="$event.stopPropagation()">
       <div class="rpg-modal__eyebrow"><span>◆</span> EVENTO ESPECIAL <span>◆</span></div>
       <div class="swap-icon">
         <i class="pi pi-sync"></i>
@@ -113,8 +110,9 @@
     </div>
   </div>
 
-  <div class="swap-choose-modal" *ngIf="showSwapChooseModal">
-    <div class="swap-choose-content">
+  <div class="swap-choose-modal" (click)="onSwapChooseClose()" *ngIf="showSwapChooseModal">
+    <div class="swap-choose-content" (click)="$event.stopPropagation()">
+      <button type="button" class="power-modal-close uno-modal-close" (click)="onSwapChooseClose()" aria-label="Cancelar troca de mãos"><span aria-hidden="true">&#215;</span></button>
       <div class="rpg-modal__eyebrow"><span>◆</span> SELEÇÃO DE PERSONAGEM <span>◆</span></div>
       <div class="swap-icon">
         <i class="pi pi-sync"></i>
@@ -142,8 +140,9 @@
     </div>
   </div>
 
-  <div class="peek-choose-modal" *ngIf="showPeekChooseModal">
-    <div class="peek-choose-content">
+  <div class="peek-choose-modal" (click)="onPeekChooseClose()" *ngIf="showPeekChooseModal">
+    <div class="peek-choose-content" (click)="$event.stopPropagation()">
+      <button type="button" class="power-modal-close uno-modal-close" (click)="onPeekChooseClose()" aria-label="Cancelar visualização de cartas"><span aria-hidden="true">&#215;</span></button>
       <div class="rpg-modal__eyebrow"><span>◆</span> SELEÇÃO DE PERSONAGEM <span>◆</span></div>
       <div class="peek-icon">
         <i class="pi pi-eye"></i>
@@ -171,8 +170,8 @@
     </div>
   </div>
 
-  <div class="peek-modal" *ngIf="showPeekModal">
-    <div class="peek-content">
+  <div class="peek-modal" (click)="closePeekModal()" *ngIf="showPeekModal">
+    <div class="peek-content" (click)="$event.stopPropagation()">
       <div class="rpg-modal__eyebrow"><span>◆</span> VISÃO ESPECIAL <span>◆</span></div>
       <div class="peek-header">
         <span class="peek-icon">
@@ -622,6 +621,7 @@
         [class.swap-shaking]="isSwapShaking(gameState.players[0]?.name)"
         [class.special-effect-disabled]="!!getSpecialEffect(gameState.players[0].id)"
         [isHuman]="true"
+        [class.color-selection-active]="showColorModal"
         [gameService]="gameService"
         [gameState]="gameState"
         (cardPlayed)="playCard($event)"
@@ -668,83 +668,64 @@
     </div>
   </main>
 
-  <div class="tournament-modal-overlay" *ngIf="showTournamentModal">
-    <div class="tournament-modal-content">
-      <div class="rpg-modal__eyebrow"><span>◆</span> CAMPEONATO <span>◆</span></div>
-      <button
-        class="tournament-modal-close"
-        (click)="closeTournamentModal()"
-      >
-        <i class="pi pi-times"></i>
-      </button>
+  <div class="tournament-modal-overlay" (click)="closeTournamentModal()" *ngIf="showTournamentModal">
+    <div class="tournament-modal-content" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Placar do torneio">
+      <button class="tournament-modal-close uno-modal-close" (click)="closeTournamentModal()" aria-label="Fechar placar"><span aria-hidden="true">&#215;</span></button>
 
       <div class="tournament-modal-header">
-        <span class="tournament-modal-title">
-          TORNEIO
-        </span>
-
-        <span class="tournament-modal-round">
-          RODADA {{ tournamentRound }} DE 6
-        </span>
+        <div class="rpg-modal__eyebrow">
+          <span>&#9670;</span> CAMPEONATO <span>&#9670;</span>
+        </div>
+        <span class="tournament-modal-title">PLACAR</span>
+        <span class="tournament-modal-round">RODADA {{ tournamentRound }} DE 6</span>
       </div>
 
       <div class="tournament-modal-players">
         <div
           class="tournament-modal-player"
           *ngFor="let player of tournamentPlayers"
+          [class.score-champion]="player.position === 1"
         >
-          <span
-            class="player-status-icon"
-            [style.color]="getTournamentStatusColor(player)"
-          >
+          <span class="player-status-icon" [style.color]="getTournamentStatusColor(player)">
             {{ getTournamentStatusIcon(player) }}
           </span>
 
-          <span class="player-name">
-            {{ player.name }}
-          </span>
-
-          <span
-            class="player-status-label"
-            [style.color]="getTournamentStatusColor(player)"
+          <img
+            class="score-avatar"
+            [src]="player.name === 'Hanna' ? 'avatars/hanna.webp' : player.name === 'Lucia' ? 'avatars/lucy.avif' : player.name === 'Pedro' ? 'avatars/pedro.jpg' : 'avatars/mae.png'"
+            [alt]="player.name"
           >
+
+          <span class="player-name">{{ player.name }}</span>
+
+          <span class="player-status-label" [style.color]="getTournamentStatusColor(player)">
             {{ getTournamentStatusLabel(player) }}
           </span>
         </div>
       </div>
 
-      <div
-        class="tournament-modal-history"
-        *ngIf="tournamentHistory.length > 0"
-      >
-        <span class="history-title">
-          HISTÓRICO
-        </span>
+      <details class="score-history" *ngIf="tournamentHistory.length > 0">
+        <summary>
+          <i class="pi pi-history"></i>
+          <span>HISTÓRICO DAS RODADAS</span>
+          <i class="pi pi-chevron-down score-chevron"></i>
+        </summary>
 
-        <div
-          class="history-item"
-          *ngFor="let h of tournamentHistory"
-        >
-          <span>RODADA {{ h.round }}</span>
-          <span>{{ h.description }}</span>
-
-          <span class="history-winner" *ngIf="h.winner">
-            VENCEDOR: {{ h.winner }}
-          </span>
-
-          <span
-            class="history-eliminated"
-            *ngIf="h.eliminated && h.eliminated.length > 0"
-          >
-            ELIMINADO: {{ h.eliminated.join(', ') }}
-          </span>
+        <div class="score-history-list">
+          <div class="score-history-item" *ngFor="let h of tournamentHistory">
+            <strong>RODADA {{ h.round }}</strong>
+            <span *ngIf="h.winner">Vencedor: {{ h.winner }}</span>
+            <span *ngIf="h.eliminated && h.eliminated.length > 0">
+              Eliminado: {{ h.eliminated.join(', ') }}
+            </span>
+          </div>
         </div>
-      </div>
+      </details>
     </div>
   </div>
 
-  <div class="round-result-modal" *ngIf="showRoundResultModal">
-    <div class="round-result-content">
+  <div class="round-result-modal" (click)="closeRoundResultAndContinue()" *ngIf="showRoundResultModal">
+    <div class="round-result-content" (click)="$event.stopPropagation()">
       <div class="rpg-modal__eyebrow"><span>◆</span> RESULTADO <span>◆</span></div>
       <div class="round-result-icon">
         <i class="pi pi-star-fill"></i>
@@ -764,3 +745,6 @@
     </div>
   </div>
 </div>
+
+
+

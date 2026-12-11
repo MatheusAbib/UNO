@@ -1,4 +1,3 @@
-
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -201,11 +200,7 @@ private specialEffectExpiresAt = 0;
         this.refreshView();
 
         this.peekTimer = setTimeout(() => {
-          this.peekTimer = null;
-          this.showPeekModal = false;
-          this.peekHand = [];
-          this.refreshView();
-          this.gameService.resumeAfterPeek();
+          this.closePeekModal();
         }, 2000);
       })
     );
@@ -827,6 +822,22 @@ getDrawPileOffset(index: number): string {
 
   onSwapCancel(): void {
     this.onSwapConfirm();
+  }
+
+  closePeekModal(): void {
+    if (this.peekTimer) {
+      clearTimeout(this.peekTimer);
+      this.peekTimer = null;
+    }
+
+    if (!this.showPeekModal) {
+      return;
+    }
+
+    this.showPeekModal = false;
+    this.peekHand = [];
+    this.refreshView();
+    this.gameService.resumeAfterPeek();
   }
 
   onPeekChoose(targetId: string): void {
